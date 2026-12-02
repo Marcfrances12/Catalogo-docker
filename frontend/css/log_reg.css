@@ -1,0 +1,124 @@
+body {
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fdf2f8 0%, #f3f4f6 100%);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body.pagina-login {
+  display: block;
+}
+
+body.pagina-login .form-log {
+  margin: 8vh auto 0;
+}
+
+/* header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: beige;
+} */
+.form-log {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 350px;
+  padding: 2.5rem 2rem;
+  
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(226, 0, 116, 0.08); 
+}
+
+
+.form-log h1 {
+  text-align: center;
+  margin-bottom: 5px;
+  color: #111827;
+}
+
+
+.form-log label {
+  font-size: 14px;
+  
+  font-weight: 600;
+  color: #374151;
+}
+
+
+.form-log input {
+  width: 100%;
+  padding: 10px 1px;
+  
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+.form-log input:focus {
+  border-color: #e20074;
+  box-shadow: 0 0 0 3px rgba(226, 0, 116, 0.15);
+}
+
+.form-log button {
+  align-self: center;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  background-color: #e20074; 
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  
+  transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(226, 0, 116, 0.25); 
+}
+
+.form-log button:hover {
+  background-color: #c40062;
+  box-shadow: 0 6px 16px rgba(226, 0, 116, 0.35);
+}
+
+.form-log button:active {
+  transform: scale(0.98);
+}
+
+.form-status {
+  margin: 0;
+  color: #c62828;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.register-text {
+  text-align: center;       
+  font-size: 14px;
+  color: #6b7280;         
+  margin-top: 5px;
+}
+
+.register-text a {
+  color: #e20074;          
+  text-decoration: none;   
+  font-weight: 650;
+  transition: color 0.2s;
+}
+
+.register-text a:hover {
+  color: #c40062;          
+  text-decoration: underline; 
+}

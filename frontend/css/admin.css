@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #332a30;
+  background: #f8f6f7;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-layout {
+  width: min(1100px, calc(100% - 48px));
+  margin: 36px auto;
+}
+
+.admin-layout h1 {
+  color: #4a2638;
+  margin-bottom: 8px;
+}
+
+.estado-admin {
+  color: #5f555c;
+  margin-top: 0;
+}
+
+.admin-seccion {
+  margin-top: 32px;
+}
+
+.admin-seccion h2 {
+  color: #382b33;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #eee5eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eee5eb;
+  white-space: nowrap;
+}
+
+th {
+  color: #4a2638;
+  background: #faf6f8;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #fdfafc;
+}
+
+.admin-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #eee5eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #5f555c;
+}
+
+.admin-form input,
+.admin-form select,
+table select {
+  padding: 9px 10px;
+  border: 1px solid #ddd2d9;
+  border-radius: 8px;
+  background: #fff;
+  color: #332a30;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.admin-form button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #e20074;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-form button:hover {
+  background: #bd0061;
+}
+
+table select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado-confirmado {
+  background: #eef1f5;
+  color: #4a5568;
+}
+
+.estado-preparando {
+  background: #fff2d9;
+  color: #8a5a00;
+}
+
+.estado-enviado {
+  background: #e3f0ff;
+  color: #175ea8;
+}
+
+.estado-entregado {
+  background: #e6f6ea;
+  color: #1f7a3d;
+}
+
+.estado-cancelado {
+  background: #fde8ec;
+  color: #b00020;
+}

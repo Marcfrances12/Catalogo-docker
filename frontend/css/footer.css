@@ -1,0 +1,70 @@
+/* El body crece con el contenido; el footer va al final y se desplaza con el scroll. */
+body.con-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+body.con-footer > form.form-log {
+  margin-top: 8vh;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer {
+  width: 100%;
+  margin-top: auto;
+  background: #fff;
+  border-top: 3px solid #e20074;
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+  color: #5f555c;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
+.footer-inner {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4a2638;
+  font-weight: 600;
+}
+
+.footer-logo {
+  width: 54px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.footer-enlaces {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-enlaces a {
+  color: #4a2638;
+  text-decoration: none;
+}
+
+.footer-enlaces a:hover {
+  color: #e20074;
+  text-decoration: underline;
+}
+
+.footer-copy {
+  margin: 0;
+}

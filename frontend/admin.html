@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración</title>
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <main class="admin-layout">
+    <h1>Panel de administración</h1>
+    <p id="estadoAdmin" class="estado-admin" aria-live="polite">Cargando…</p>
+    <p id="mensajeAdmin" class="estado-admin" aria-live="polite"></p>
+
+    <section class="admin-seccion">
+      <h2>Nuevo usuario</h2>
+      <form id="formNuevoUsuario" class="admin-form">
+        <label>Nombre
+          <input id="nuevoNombre" type="text" autocomplete="name" required>
+        </label>
+        <label>Email
+          <input id="nuevoEmail" type="email" autocomplete="email" required>
+        </label>
+        <label>Contraseña
+          <input id="nuevaContrasena" type="password" autocomplete="new-password" required>
+        </label>
+        <label>Rol
+          <select id="nuevoRol">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </label>
+        <button type="submit">Crear usuario</button>
+      </form>
+    </section>
+
+    <section class="admin-seccion">
+      <h2>Clientes</h2>
+      <div class="tabla-contenedor">
+        <table id="tablaClientes">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-seccion">
+      <h2>Pedidos</h2>
+      <div class="tabla-contenedor">
+        <table id="tablaPedidos">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Email</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Cambiar estado</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/utils/footer.js"></script>
+</body>
+</html>

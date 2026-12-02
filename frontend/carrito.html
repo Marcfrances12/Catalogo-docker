@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/carrito.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+    <main class="carrito-layout">
+        <div id="contenidoCarrito">
+            <h1>Carrito</h1>
+            <p id="estadoCarrito" aria-live="polite">Cargando carrito…</p>
+            <div id="lineasCarrito"></div>
+            <section id="resumenCarrito" class="resumen-carrito" hidden>
+                <p>Total: <span id="totalCarrito">0</span> €</p>
+                <button id="checkoutBtn" class="btn-checkout" type="button">Finalizar compra</button>
+            </section>
+        </div>
+
+        <section id="confirmacionPedido" class="confirmacion" hidden aria-live="polite">
+            <div class="confirmacion-icono" aria-hidden="true">✅</div>
+            <h1>¡Pedido confirmado!</h1>
+            <p class="confirmacion-texto">Gracias por tu compra. Tu pedido está en preparación.</p>
+            <dl class="confirmacion-detalles">
+                <div>
+                    <dt>Número de pedido</dt>
+                    <dd id="confirmacionId"></dd>
+                </div>
+                <div>
+                    <dt>Total</dt>
+                    <dd id="confirmacionTotal"></dd>
+                </div>
+                <div>
+                    <dt>Estado</dt>
+                    <dd id="confirmacionEstado"></dd>
+                </div>
+            </dl>
+            <div class="confirmacion-acciones">
+                <a class="btn-seguir-comprando" href="index.html">Seguir comprando</a>
+                <a class="btn-mis-pedidos" href="pedidos.html">Ver mis pedidos</a>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/carrito.js"></script>
+    <script type="module" src="js/utils/footer.js"></script>
+</body>
+</html>

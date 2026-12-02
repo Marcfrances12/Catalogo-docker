@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catàleg Tèxtil</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/footer.css">
+  </head>
+  <body>
+
+    <main class="catalog-layout">
+
+      <aside class="menu-catalogo">
+        <h2>Familias</h2>
+        <p id="estadoFamilias" class="estado-familias" aria-live="polite">
+          Cargando familias…
+        </p>
+        <nav aria-label="Familias del catálogo">
+          <ul id="menuFamilias" class="lista-familias"></ul>
+        </nav>
+      </aside>
+
+      <section class="contenido-catalogo">
+        <div id="bienvenidaCatalogo" class="bienvenida-catalogo">
+          <img src="img/logo-grande-pag.jpg" alt="">
+          <h1>Explora nuestro catálogo</h1>
+          <p>Elige una familia del menú para empezar a descubrir nuestros tejidos.</p>
+        </div>
+        
+
+        <div id="filtros" class="filtros" hidden>
+          <input type="search" id="filtroTexto" placeholder="Buscar por nombre o referencia…" />
+          <select id="filtroOrden" aria-label="Ordenar">
+            <option value="">Orden original</option>
+            <option value="az">Nombre A → Z</option>
+            <option value="za">Nombre Z → A</option>
+          </select>
+          <button type="button" id="limpiarFiltros">Limpiar filtros</button>
+        </div>
+
+        <p id="estadoProductos" aria-live="polite"></p>
+        <div id="productos"></div>
+      </section>
+    </main>
+
+    <script type="module" src="js/index.js"></script>
+    <script type="module" src="js/utils/footer.js"></script>
+  </body>
+</html>

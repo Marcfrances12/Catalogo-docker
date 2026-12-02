@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Variantes del producto</title>
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/variantes.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+  </head>
+  <body>
+    <h1 id="tituloProducto">Variantes del producto</h1>
+    <p id="estadoVariantes" aria-live="polite">Cargando variantes…</p>
+    <section id="detalleVariante" aria-live="polite">
+      <div class="detalle-layout">
+        <div id="carruselImagenes" class="carrusel"></div>
+        <div id="infoVariante" class="info-variante">
+          <div id="infoContenido"></div>
+          <div class="selector-variantes">
+            <label for="selectorVariante">Variante</label>
+            <select id="selectorVariante"></select>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Otros productos que te pueden interesar</h2>
+      <p id="estadoOtros" aria-live="polite"></p>
+      <div id="otrosProductos" class="otros-productos"></div>
+    </section>
+
+    <script type="module" src="js/variantes.js"></script>
+    <script type="module" src="js/utils/footer.js"></script>
+  </body>
+</html>

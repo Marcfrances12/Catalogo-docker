@@ -1,11 +1,10 @@
 # Catálogo textil con Docker
 
-Aplicación web de catálogo textil: frontend estático + API REST (Node.js/Express) + base de datos PostgreSQL. El catálogo de tejidos se obtiene de la API externa de ES-TELA; usuarios, carritos y pedidos se guardan en PostgreSQL.
+Aplicación web de catálogo textil: frontend estático servido por la misma API REST (Node.js/Express) + base de datos PostgreSQL. El catálogo de tejidos se obtiene de la API externa de ES-TELA; usuarios, carritos y pedidos se guardan en PostgreSQL.
 
 Las imágenes están publicadas en GitHub Container Registry:
 
-- `ghcr.io/marcfrances12/catalogo-frontend:1.0`: el frontend
-- `ghcr.io/marcfrances12/catalogo-backend:1.0`: la API
+- `ghcr.io/marcfrances12/catalogo-app:1.1`: la aplicación (frontend + API)
 - `ghcr.io/marcfrances12/catalogo-db:1.0`: PostgreSQL 16 con las tablas ya creadas
 
 ## Requisitos
@@ -44,7 +43,7 @@ docker compose ps
 
 Espera a que `db` figure como `healthy`. Después abre:
 
-- Aplicación: http://localhost:4200
+- Aplicación: http://localhost:3000
 - API: http://localhost:3000/api
 
 ## Crear un administrador (opcional)
@@ -52,7 +51,7 @@ Espera a que `db` figure como `healthy`. Después abre:
 Primero regístrate en la aplicación. Después convierte ese usuario en administrador:
 
 ```bash
-docker compose exec backend node src/scripts/make-admin.js correo@ejemplo.com
+docker compose exec app node src/scripts/make-admin.js correo@ejemplo.com
 ```
 
 ## Parar
@@ -65,15 +64,14 @@ docker compose down -v   # además BORRA los datos de la base de datos
 ## Arquitectura
 
 ```
-Navegador ──> frontend (:4200)
-Navegador ──> backend  (:3000) ──> db (PostgreSQL, solo accesible dentro de la red de Docker)
+Navegador ──> app (:3000, web + API) ──> db (PostgreSQL, solo accesible dentro de la red de Docker)
 ```
 
-PostgreSQL no publica ningún puerto: solo el backend puede conectarse a él. Los datos se guardan en el volumen `datos-postgres`.
+PostgreSQL no publica ningún puerto: solo la app puede conectarse a él. Los datos se guardan en el volumen `datos-postgres`.
 
 ## Problemas habituales
 
 - **`required variable ... is missing`**: falta alguna variable en `.env`, o el archivo no está en la raíz del proyecto.
-- **`port is already allocated`**: algo usa el puerto 3000 o 4200. Cierra otras instancias de la app.
+- **`port is already allocated`**: algo usa el puerto 3000. Cierra otras instancias de la app.
 - **`denied` o `unauthorized` al hacer `pull`**: las imágenes en ghcr.io no son públicas. Pídele al autor que las haga públicas.
 - **`no matching manifest for linux/arm64`**: las imágenes están construidas para amd64 y no funcionan en un Mac con chip Apple.

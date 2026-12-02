@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const config = require('./config');
@@ -22,6 +23,8 @@ app.use('/api/catalog', catalogRoutes);
 app.use('/api/carts', cartsRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/admin', adminRoutes);
+
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use(notFound);
 app.use(errorHandler);
